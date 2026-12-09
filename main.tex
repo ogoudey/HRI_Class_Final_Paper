@@ -9,6 +9,9 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{amsthm}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\addbibresource{references.bib}
+\usepackage{float}
 
 \newtheorem{definition}{Definition}
 
@@ -105,32 +108,169 @@ This section describes the main experiment(s) of your paper.  If this is primari
 
 \subsection{Experimental Procedure}
 \label{experimental-procedure-section}
-\subsection{Measures}
-If you're collecting a lot of different outcome metrics/measures in your study, you may want to put them in a separate subsection.  Be sure to include citations to any questionnaires, and if you developed any of your own questions, reproduce them here exactly.  This is also a good place to explain how any calculated measures were derived, for example, if you used a computer vision pipeline to measure whether a person was looking at the robot.
 
-\subsection{Data Coding}
-If you have video or other data that were coded by annotators, this is where you'd describe how the coding was completed.  Be sure to explain how you defined the coded concepts ("If the person appeared to be happy" or "If the corners of the person's lips were higher than the center").  Report percent agreement, Cohen's kappa or some other measure of coder agreement (watch out for unbalanced data!).  
+We conducted the study on the fourth floor of the Joyce Cummings Center (JCC) at Tufts University to evaluate how co-navigating with different agents affects human perceptions of shared-space navigation. Each participant completed a sequence of four navigation scenes under three experimental conditions: \textbf{Null ($N$)}, in which the participant navigated alone as a baseline, \textbf{Human ($H$)}, in which a human confederate shared the space, and \textbf{Robot ($R$)}, in which a teleoperated Ava Gen1 robot shared the space. To avoid the order effects, we cycled participants through all six possible condition permutations ($RHN$, $HRN$, $NRH$, $RNH$, $HNR$, and $NHR$).
+
+
+In the robot condition, we used an Ava Gen1 mobile base outfitted with an onboard Raspberry Pi 5 and a portable Veektomx battery pack. The Raspberry Pi communicated with the Ava base over Ethernet and hosted a teleoperation server over a local Wi-Fi network. During robot trials, a dedicated Teleoperator piloted the robot remotely through a browser-based graphical interface with live camera feedback. The Guide coordinated participant flow and scene resets across all conditions.
+
+At the start of the session, the Guide delivered the following standardized instructions to each participant and reiterated them between rounds if needed:
+\begin{quote}
+``You are going to perform a sequence of navigation tasks, three times. The instructions for each navigation task will be given on red notecards. You will be on your own for these navigation tasks.''
+\end{quote}
+
+Within each condition ($N$, $H$, or $R$), the participant completed four navigation scenes (Walks 1--4), designed based on standard social navigation scenarios such as frontal approach and bottleneck passage \cite{francis2023principlesguidelinesevaluatingsocial}:
+\begin{enumerate}
+    \item \textbf{Walk 1 (Entering Room 476):} The primary door to Room 476 was propped slightly ajar with a door wedge while the secondary door remained closed, and a blue chair was placed at the participant's goal inside the room. Starting from designated markers, the participant opened the door, walked into Room 476, and sat in the blue chair while the other agent (if present) navigated from its starting position inside the room toward its goal.
+    \item \textbf{Walk 2 (Frontal Approach):} The participant walked down the hallway toward a red notecard placed at the far end. Simultaneously, the human or robot agent rounded the corner from the PhD desks area, moving in the opposite direction and passing the participant head-on in the hallway.
+    \item \textbf{Walk 3 (Overtaking):} The participant walked back down the hallway toward the starting area. The agent traveled ahead of them in the same direction, requiring the participant to catch up to and overtake the agent.
+    \item \textbf{Walk 4 (Doorway Bottleneck):} The Guide waited near the starting point while the participant returned, read the notecard, and waited for a cue to enter Room 476. Upon the Guide's signal, the participant and the other agent entered Room 476 together through the doorway.
+\end{enumerate}
+
+Immediately after completing all four walks in a given condition, the participant is asked to complete a Tufts Qualtrics survey on the computer while the experimenters reset the environment for the next condition.
+
+\subsection{Measures}
+\label{measures-section}
+Participants completed an identical 23-item questionnaire via Tufts Qualtrics after each of the three conditions. All items were rated on 5-point Likert scales (1 to 5). The survey adapted perceived safety and comfort items from the Godspeed Questionnaire Series \cite{bartneckHRIMetrics2009} and included task-specific questions related to social navigation \cite{francis2023principlesguidelinesevaluatingsocial}. 
+
+These are the survey questions:
+\begin{itemize}
+    \item \textbf{Comfort, Safety, and Ease:}
+    \begin{itemize}
+        \item \textit{Q1:} ``Did you feel more anxious or more relaxed?'' (1 = \textit{Anxious}, 5 = \textit{Relaxed})
+        \item \textit{Q2:} ``Did you feel more agitated or more calm?''
+        \item \textit{Q3:} ``Overall, how comfortable were you?''
+        \item \textit{Q4:} ``How safe did you feel from collisions?'' (1 = \textit{Very unsafe}, 5 = \textit{Very safe})
+        \item \textit{Q5:} ``How worried were you about bumping into something?'' \textit{(reverse-scored)}
+        \item \textit{Q6:} ``How easy or difficult was it to walk to each goal?''
+        \item \textit{Q8:} ``How predictable was what happened around you?''
+        \item \textit{Q14--Q17:} ``How comfortable were you on Walks 1--4?'' (1 = \textit{Very uncomfortable}, 5 = \textit{Very comfortable}; averaged into one item)
+        \item \textit{Q21:} ``How clear was it when you had the right of way?''
+        \item \textit{Q22:} ``How easy or difficult was it to get through the doorway?''
+        \item \textit{Q23:} ``How rushed did you feel?'' \textit{(reverse-scored)}
+    \end{itemize}
+
+    \item \textbf{Intrusion and Crowdedness:}
+    \begin{itemize}
+        \item \textit{Q7:} ``How much did you have to change your speed or path?''
+        \item \textit{Q9:} ``How crowded did the space feel?''
+        \item \textit{Q10:} ``How much was your personal space invaded?'' (1 = \textit{Not at all}, 5 = \textit{A great deal})
+        \item \textit{Q18:} ``How much did you feel your path was blocked?''
+        \item \textit{Q19:} ``How much did you have to stop or wait?''
+        \item \textit{Q20:} ``How much did you have to step aside / let others go first?''
+    \end{itemize}
+
+    \item \textbf{Aloneness:}
+    \begin{itemize}
+        \item \textit{Q11:} ``How alone did you feel while walking?'' (1 = \textit{Not at all}, 5 = \textit{Completely})
+        \item \textit{Q12:} ``How aware were you of sharing the space?'' \textit{(reverse-scored)}
+    \end{itemize}
+
+    \item \textbf{Task Clarity Check:}
+    \begin{itemize}
+        \item \textit{Q13:} ``How clear were the instructions on the notecards?''
+    \end{itemize}
+\end{itemize}
+
+
 
 \subsection{Participants}
-This section can also go at the beginning of the Results section, or as a second introduction paragraph in the results.  In this section describe the participants: how many there were, which conditions they saw, how they were recruited, and any demographic information (usually age and gender; sometimes race and ethnicity).
+
+A total of $N = 11$ participants completed the experiment, with every participant experiencing all three conditions ($N$, $H$, and $R$) in a randomized order. Participants were mostly Tufts University students or friends of Tufts students, representing a predominantly young, highly educated STEM population.
 
 \section{Results}
-This section reports the results of your study or validation.  Graphs and tables are your friend here; make sure everything is readable and clear, including labeling significant comparisons on graphs and putting key cells of tables in boldface type.  This section should be longer than the introduction, about 1.5-2.5 pages.  The results section will probably be on the longer side if your paper's primary contribution is an insight about people, and on the shorter side if the paper's primary contribution is an algorithm or model (in which case the Methodology section will be longer).
+\label{results-section}
 
-I typically use a subsection for each major theme in the results, which would correspond to a group of related hypotheses, an aspect of performance (e.g., ``Complexity and Running Time'' or ``Between-Subjects Accuracy''), or the results from one experiment (when multiple validation experiments are performed).
+Eleven participants completed all three experimental conditions, yielding 33 post-condition survey responses. Before analyzing condition effects, we checked Q13 to confirm that the red notecard instructions were clear. Participants rated instruction clarity at a mean of 4.39 (SD = 1.17) on the 5-point scale, indicating they understood the navigation tasks across rounds.
+
+We grouped the remaining items into three composite scores by averaging their 1 to 5 ratings after reverse-scoring negatively worded questions so that higher values always indicate more of the named category. Table~\ref{tab:results-summary} summarizes mean ratings across the Null, Human, and Robot conditions for all composites and key individual items.
+
+\begin{table}[H]
+\centering
+\caption{Mean participant ratings across conditions on a 1 to 5 scale for $n = 11$ participants. Numbers in bold represent the highest or lowest rating for each key comparison.}
+\label{tab:results-summary}
+\begin{tabular}{lccc}
+\hline
+\textbf{Measure} & \textbf{Null} & \textbf{Human} & \textbf{Robot} \\
+\hline
+\multicolumn{4}{l}{\textit{Composite Scores}} \\
+Comfort, Safety, and Ease  & \textbf{4.54} & 3.77 & 3.68 \\
+Intrusion and Crowdedness  & 1.15 & 2.35 & \textbf{2.98} \\
+Aloneness & \textbf{3.77} & 2.23 & 2.18 \\
+\hline
+\multicolumn{4}{l}{\textit{Selected Individual Items}} \\
+Q1: Anxious to Relaxed & 4.27 & \textbf{3.45} & 4.09 \\
+Q4: Safe from Collisions & 4.55 & 4.00 & \textbf{3.45} \\
+Q10: Personal Space Invaded & 1.00 & 2.18 & \textbf{2.64} \\
+Q11: Felt Alone While Walking & \textbf{3.36} & 2.18 & 2.27 \\
+Q17: Comfort on Walk 4 Bottleneck & 4.55 & \textbf{3.55} & 4.36 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Composite Ratings Across Conditions}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{composites.png}
+    \caption{Composite ratings across the Alone (Null), Person (Human), and Robot conditions on a 1 to 5 scale ($n = 11$). Large dots indicate condition means and small dots show individual participant scores, reverse-scored where necessary so higher values represent more of each category.}
+    \label{fig:composites}
+\end{figure}
+Composite ratings generally matched our expected direction, as shown in Figure~\ref{fig:composites}. On Comfort, Safety, and Ease, participants rated the Null baseline highest at 4.54, followed by the Human condition at 3.77 and the Robot condition at 3.68. While the Robot score was the lowest of the three, the average difference between sharing the hallway with a human and sharing it with Ava was only 0.09 points.
+
+A wider gap between the Human and Robot conditions appeared in Intrusion and Crowdedness. Participants rated the empty hallway at 1.15, the Human condition at 2.35, and the Robot condition at 2.98. Responses to Q10 on personal space invasion followed the same pattern, as seen in Figure~\ref{fig:space-invaders}. Every participant rated personal space invasion at 1.00 when walking alone. Ratings rose to a mean of 2.18 with the human confederate and reached 2.64 with the robot, with several participants reporting scores of 4 or 5 in the Robot condition.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{space-invaders.png}
+    \caption{Participant responses to Q10 (``How much did you feel your personal space was invaded?'') across conditions ($n = 11$). Small dots connected by gray lines represent individual participants across rounds, and large dots with error bars indicate condition means $\pm$ 95\% CI.}
+    \label{fig:space-invaders}
+\end{figure}
+\subsection{Relaxation Versus Perceived Safety}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{relaxed-vs-safe.png}
+    \caption{Comparison of relaxation (Q1) against perceived safety from collisions (Q4) by condition ($n = 11$ per condition). Large dots show condition means, small jittered dots show individual rounds, and the dashed diagonal line indicates equal ratings on both measures.}
+    \label{fig:relaxed-vs-safe}
+\end{figure}
+Breaking down the Comfort, Safety, and Ease composite into individual items showed a split between emotional relaxation and physical safety. On Q4, participants felt safest from collisions when walking alone at 4.55, less safe around the human at 4.00, and least safe around the robot at 3.45.
+
+Ratings on Q1 moved in the opposite order between the two agent conditions. Participants felt most relaxed alone at 4.27 and nearly as relaxed around the robot at 4.09, but their relaxation dropped to 3.45 when navigating around another person. Plotting Q1 against Q4 in Figure~\ref{fig:relaxed-vs-safe} makes this divergence clear. Around a human confederate, participants trusted the other person not to hit them yet felt more socially anxious. Around the Ava robot, participants worried more about physical collisions yet felt calmer overall.
+
+
+\subsection{Aloneness and Social Presence}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{aloneness.png}
+    \caption{Participant responses to Q11 (``How alone did you feel while walking?'') across conditions ($n = 11$). Small dots connected by gray lines track individual participants, and large dots with error bars show condition means $\pm$ 95\% CI.}
+    \label{fig:aloneness}
+\end{figure}
+Participants felt substantially less alone whenever another moving agent entered the hallway, regardless of whether that agent was human or robotic. On the Aloneness composite, ratings fell from 3.77 in the Null baseline to 2.23 in the Human condition and 2.18 in the Robot condition. The single-item measure Q11 produced a similar drop from 3.36 alone to 2.18 with a human and 2.27 with the robot, as shown in Figure~\ref{fig:aloneness}. Sharing a corridor with a teleoperated mobile robot reduced participants' sense of solitude nearly as much as sharing it with another person.
+
+\subsection{Comfort Across Individual Walks}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{cross-scene.png}
+    \caption{Mean comfort ratings across Walks 1 through 4 (entering Room 476, frontal approach, overtaking, and doorway bottleneck) by condition ($n = 11$ per condition).}
+    \label{fig:cross-scene}
+\end{figure}
+Tracking comfort across Walks 1 through 4 in Figure~\ref{fig:cross-scene} showed that perceptions depended on the specific interaction geometry. Comfort remained consistently high above 4.2 across all four walks in the Null condition. In Walk 1 when entering Room 476, Human and Robot comfort scores started at nearly identical levels. During Walk 2, the head-on frontal approach in the hallway, comfort with the robot dropped to its lowest point of the entire study while comfort with the human rose slightly.
+
+This trend reversed over the second half of the round. During Walk 3 when overtaking the slower agent, robot comfort climbed slightly above human comfort. By Walk 4, where both agents moved through the Room 476 doorway bottleneck together, robot comfort rose to 4.36 and nearly matched the Null baseline of 4.55. In the same doorway scenario, human comfort fell to 3.55.
+
 
 \section{What did we learn}
-This section is where you wrap everything up and pop up a level to the big picture/vision again.  It's also the most flexible section; I've provided a starting place with three paragraphs containing some main points you'll want to make, but for your specific paper you may want to combine some of these or add information.  This section should be a little bit shorter than the introduction, such that the Discussion and Conclusion sections together take up about 0.5-1 page.
+\label{discussion-section}
 
-\textbf{Paragraph 1: Contributions} This time you should summarize the contribution, as well as describing the results relative to all of the hypotheses (stating whether or not they were supported).
+In this study, we tested how a co-navigating agent's identity shapes human perceptions across four standard social navigation scenarios~\cite{francis2023principlesguidelinesevaluatingsocial}. Our hypothesis predicted that participants would feel most at ease walking alone, less at ease alongside another person, and least at ease alongside a robot. The broad composite scores supported this ranking, with Null scoring best and Robot scoring worst on both overall comfort and perceived intrusion. Even so, the average comfort gap between the Human and Robot conditions was minimal, and individual questions showed that people do not evaluate humans and robots along a single linear axis of ease.
 
-\textbf{Paragraph 2: Observations} This (optional) paragraph is where you can talk about things you observed in the work. Interesting things that happened in the study, quotes from participants, and other kinds of qualitative observations can go here.
+Two unexpected patterns stood out in our data. First, physical safety and emotional relaxation separated cleanly between the two agents. People viewed the human actor as a safe source of social anxiety, whereas they treated the robot as a collision risk that still felt relaxing to walk near. Second, participants seemed to adjust to the robot quickly as each round progressed, and they felt more comfortable sharing a tight doorway bottleneck with the robot than with a stranger. At the same time, the nearly identical Aloneness scores between the Human and Robot conditions show that even a silent, non-humanoid base like the Ava Gen1 registers strongly as a social presence in a shared hallway.
 
-\textbf{Paragraph 3: Future Work} This is where you talk about the limitations of your work: cases that your algorithm doesn't handle, limitations of your study, etc. and how these are areas for future research (or replication studies!). Then describe the implications of what you've done.  What is this good for? What are the insights the reader could use in their own work or system design? Where could this lead? 
+Several limitations affect how far these findings generalize. Our sample contained only 11 participants, most of whom were young STEM students and staff from Tufts University who may be more familiar with robots than the general public. The study also took place in a quiet, tightly controlled hallway where the robot was teleoperated rather than autonomous, and small timing differences between trials introduced natural variance in both the teleoperator's driving and the human confederate's pacing. Future work should replicate these four scenes with a larger, more diverse sample and replace teleoperation with autonomous social navigation planners in busier spaces. For robot designers, our main takeaway is that collision avoidance and social comfort are distinct goals. Reducing perceived collision risk during head-on passes remains a priority for mobile robots, while designers should recognize that robots can already share tight spaces like doorways without triggering the social tension people often feel around unfamiliar humans.
 
 \section{Conclusion}
 This section is one paragraph long, and provides a very short summary of what you did.  Close it out with one last sentence summarizing the vision and long-term implications of the work.  (This is the section that is least likely to be read by reviewers).  As mentioned above, the discussion and the conclusion together should be slightly shorter than the introduction, taking anywhere from half a page to a page.  After you write the discussion and conclusion you will likely need to go back to the introduction and highlight all the interesting points you made.
 
+
+\printbibliography
 % --- APPENDIX STARTS HERE ---
 \clearpage % Optional: starts appendices on a new page
 \appendix
