@@ -1,0 +1,158 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{color}
+\usepackage[normalem]{ulem}
+\usepackage{titling}
+\usepackage{url}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\newtheorem{definition}{Definition}
+
+\newcommand{\suggestion}[1]{{\textcolor[rgb]{0.1,0.4,0.6}{{\it #1}}}}
+
+
+
+\begin{document}
+
+\title{Untitled HRI Project}
+\author{Yash Kulkurkni, Ray Li, Olin Goudey}
+\maketitle
+
+\begin{center}
+\hrule
+\vspace{1em}
+\textbf{Abstract we write later}
+\vspace{1em}
+\hrule
+\end{center}
+
+
+
+\section{Introduction}
+Often we are told -- especially in the field of robotics -- something to the effect of that robots are popping up everywhere. However, an honest look at the goings-on of everyday individual and social life reveals that embodied AI and robotics are practically nowhere to be found. The activity of institutions, private arrangements, and professional occupations are tightly knit, norm-following, and slow to change. Furthermore, there are endless open questions about the proper roles for robots, how we as participants in social life perceive robots, and the tech itself is still not up to par with what we often expect.
+
+In this study, we explore this basic yet fundamental question in robotics. In particular, we investigate individual perceptions of robot behavior in the professional/academic setting. We compare these perceptions with baseline and control conditions, in order to measure the impact of robot deployments in settings like this one. These conditions are, namely, what these individuals perceive while navigating solo, while navigating in four \suggestion{navigational interaction modalities (what are these called?)}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{jcc4thfloor.png}
+    \caption{Rendering of the Joyce Cummings Center (JCC) at Tufts University, on the 4th floor of which the experiments were held.}
+    \label{fig:jcc4th-cinematic}
+\end{figure}
+
+\suggestion{What we found is this...}
+
+\section{Related HRI studies}
+
+\suggestion{Papers that focus on robot behavior}
+
+In this study, we do not implement autonomous robot behavior. We do this for two reasons. First, designing autonomous robot behavior that performs at the level of precise control that we need for the experiments in this study is a challenging technical project with no clear solution. Second, we want the robot behavior to approximate what a human would do, \textit{and vice a versa}: in the experiments, we want the human actor to approximate the robot behavior during the condition where the other agent in the environment is a human, instead of a robot.
+
+\suggestion{Papers that do similar HRI studies -- A/B testing on perceived embodied agent} In this study, we borrow x y z ideas from them (experimental ideas, not definitional).
+
+
+\suggestion{Papers talking about what goes into navigation, social navigation}
+
+
+
+\section{Methodology (or Validation)}
+\subsection{Teleoperated Ava Gen1}
+
+\suggestion{Ava Gen1 introduction with picture of our setup}
+
+\suggestion{Papers talking about teleoperation.} Our teleoperation system is rather simple.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{teleop-interface.png}
+    \caption{Teleop GUI for the Ava Gen1 robot.}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{Data Collection}
+This section can go immediately before or after the section describing your algorithm and computational approach.  This section is very similar to the Validation/Experimental Design section (Section \ref{sec:study}), but describes how you collected data that was used to train or parameterize your model/algorithm.
+
+\subsection{Experimental Design}
+
+\subsubsection{A Vocabulary of Navigation}
+The main object of study here is \textit{social navigation}. \cite{mavrogiannis2023core} defines this as a path $\tau(t)$ for each of $n>1$ agents in a space $Q$ (\textit{navigation} looks at the $n=1$ case). Each agent $a_i$ starts at $\tau_i(\text{start})=q_i$ and ends (hopefully) at $\tau_i(\text{end})=g_i$. Clearly the problem here is to avoid social norm violations, in addition to plain collisions.
+
+\subsubsection{Our Experiment Scene Vocabulary}
+For our experiments, we add to the above notation with the following. For one experiment trial, we have three \textit{scene-sequences} (each we denote $S_j$) corresponding to our three experimental conditions. Each participant is assigned (unbeknownst to them) a permutation of the three conditions. Each scene in the scene-sequence approximate $Q$ from above -- the configuration space. Thus, in each scene ($Q$), each agent $a_i$ has an initial position $q_{i,j}$ and a goal position $g_{i,j}$. Maps showing these data are in Appendix \ref{scene-maps-appendix}.
+
+How does each participant know their $g_{i,j}$? Every experiment is run with a \textit{guide}. When the guide introduces the study (more on this in the \ref{experimental-procedure-section}), they convey to the participant the instruction to follow the instructions on certain red notecards placed around the environment. That is, for each scene $S_j$, we have a (red) notecard $N_j$ with a written instruction (the particular instructions for each scene are listed in Appendix \ref{notecard-instructions-appendix}).
+
+Each The participant $P$ is an agent in the space $Q$. The participant is instructed to follow a notecard $I$. \textit{navigation task} is an assignment of  
+
+\subsubsection{\suggestion{Another section?}}
+\label{sec:study}
+This section describes the main experiment(s) of your paper.  If this is primarily a paper about human behavior, this will be a longer subsection and may contain subsubsections. Be sure to include a summary of the protocol, which is a detailed description of how the study was run.  In theory, a reader should be able to exactly replicate your study from the information included in the paper.  Some examples of things to include:
+\begin{itemize}
+\itemsep0em
+\item the experimental design (within-subjects, between-subjects, mixed)
+\item what the conditions were
+\item what participants were told,
+\item how long they spent on the study, 
+\item the ordering of conditions and any counterbalancing or randomization,
+\item how participants were assigned to conditions,
+\item the experiment space and how it was set up
+\item what exactly the robot said and did, and
+\item any other information that would be needed to replicate your study.
+\end{itemize}
+
+\subsection{Experimental Procedure}
+\label{experimental-procedure-section}
+\subsection{Measures}
+If you're collecting a lot of different outcome metrics/measures in your study, you may want to put them in a separate subsection.  Be sure to include citations to any questionnaires, and if you developed any of your own questions, reproduce them here exactly.  This is also a good place to explain how any calculated measures were derived, for example, if you used a computer vision pipeline to measure whether a person was looking at the robot.
+
+\subsection{Data Coding}
+If you have video or other data that were coded by annotators, this is where you'd describe how the coding was completed.  Be sure to explain how you defined the coded concepts ("If the person appeared to be happy" or "If the corners of the person's lips were higher than the center").  Report percent agreement, Cohen's kappa or some other measure of coder agreement (watch out for unbalanced data!).  
+
+\subsection{Participants}
+This section can also go at the beginning of the Results section, or as a second introduction paragraph in the results.  In this section describe the participants: how many there were, which conditions they saw, how they were recruited, and any demographic information (usually age and gender; sometimes race and ethnicity).
+
+\section{Results}
+This section reports the results of your study or validation.  Graphs and tables are your friend here; make sure everything is readable and clear, including labeling significant comparisons on graphs and putting key cells of tables in boldface type.  This section should be longer than the introduction, about 1.5-2.5 pages.  The results section will probably be on the longer side if your paper's primary contribution is an insight about people, and on the shorter side if the paper's primary contribution is an algorithm or model (in which case the Methodology section will be longer).
+
+I typically use a subsection for each major theme in the results, which would correspond to a group of related hypotheses, an aspect of performance (e.g., ``Complexity and Running Time'' or ``Between-Subjects Accuracy''), or the results from one experiment (when multiple validation experiments are performed).
+
+\section{What did we learn}
+This section is where you wrap everything up and pop up a level to the big picture/vision again.  It's also the most flexible section; I've provided a starting place with three paragraphs containing some main points you'll want to make, but for your specific paper you may want to combine some of these or add information.  This section should be a little bit shorter than the introduction, such that the Discussion and Conclusion sections together take up about 0.5-1 page.
+
+\textbf{Paragraph 1: Contributions} This time you should summarize the contribution, as well as describing the results relative to all of the hypotheses (stating whether or not they were supported).
+
+\textbf{Paragraph 2: Observations} This (optional) paragraph is where you can talk about things you observed in the work. Interesting things that happened in the study, quotes from participants, and other kinds of qualitative observations can go here.
+
+\textbf{Paragraph 3: Future Work} This is where you talk about the limitations of your work: cases that your algorithm doesn't handle, limitations of your study, etc. and how these are areas for future research (or replication studies!). Then describe the implications of what you've done.  What is this good for? What are the insights the reader could use in their own work or system design? Where could this lead? 
+
+\section{Conclusion}
+This section is one paragraph long, and provides a very short summary of what you did.  Close it out with one last sentence summarizing the vision and long-term implications of the work.  (This is the section that is least likely to be read by reviewers).  As mentioned above, the discussion and the conclusion together should be slightly shorter than the introduction, taking anywhere from half a page to a page.  After you write the discussion and conclusion you will likely need to go back to the introduction and highlight all the interesting points you made.
+
+% --- APPENDIX STARTS HERE ---
+\clearpage % Optional: starts appendices on a new page
+\appendix
+
+\section{Scene Choreography Maps}
+\label{scene-maps-appendix}
+\label{app:data}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{scene1-map.png}
+    \caption{The choreography of scene 1. Initial and end locations overlay Ava's internal map of the environment.}
+    \label{fig:placeholder}
+\end{figure}
+Content for Appendix A. You can reference it in the main text using \ref{app:data}.
+
+\section{Notecard Instructions for each Scene}
+\label{notecard-instructions-appendix}
+
+
+\section{Additional Figures}
+\label{app:figures}
+Content for Appendix B.
+
+\end{document}
+
