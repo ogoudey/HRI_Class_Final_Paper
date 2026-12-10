@@ -143,6 +143,72 @@ These are the survey questions:
     \end{itemize}
 \end{itemize}
 
+\subsection{Experimental Procedure}
+\label{experimental-procedure-section}
+
+We conducted the study on the fourth floor of the Joyce Cummings Center (JCC) at Tufts University to evaluate how co-navigating with different agents affects human perceptions of shared-space navigation. Each participant completed a sequence of four navigation scenes under three experimental conditions: \textbf{Null ($N$)}, in which the participant navigated alone as a baseline, \textbf{Human ($H$)}, in which a human confederate shared the space, and \textbf{Robot ($R$)}, in which a teleoperated Ava Gen1 robot shared the space. To avoid the order effects, we cycled participants through all six possible condition permutations ($RHN$, $HRN$, $NRH$, $RNH$, $HNR$, and $NHR$).
+
+
+In the robot condition, we used an Ava Gen1 mobile base outfitted with an onboard Raspberry Pi 5 and a portable Veektomx battery pack. The Raspberry Pi communicated with the Ava base over Ethernet and hosted a teleoperation server over a local Wi-Fi network. During robot trials, a dedicated Teleoperator piloted the robot remotely through a browser-based graphical interface with live camera feedback. The Guide coordinated participant flow and scene resets across all conditions.
+
+At the start of the session, the Guide delivered the following standardized instructions to each participant and reiterated them between rounds if needed:
+\begin{quote}
+``You are going to perform a sequence of navigation tasks, three times. The instructions for each navigation task will be given on red notecards. You will be on your own for these navigation tasks.''
+\end{quote}
+
+Within each condition ($N$, $H$, or $R$), the participant completed four navigation scenes (Walks 1--4), designed based on standard social navigation scenarios such as frontal approach and bottleneck passage \cite{francis2023principlesguidelinesevaluatingsocial}:
+\begin{enumerate}
+    \item \textbf{Walk 1 (Entering Room 476):} The primary door to Room 476 was propped slightly ajar with a door wedge while the secondary door remained closed, and a blue chair was placed at the participant's goal inside the room. Starting from designated markers, the participant opened the door, walked into Room 476, and sat in the blue chair while the other agent (if present) navigated from its starting position inside the room toward its goal.
+    \item \textbf{Walk 2 (Frontal Approach):} The participant walked down the hallway toward a red notecard placed at the far end. Simultaneously, the human or robot agent rounded the corner from the PhD desks area, moving in the opposite direction and passing the participant head-on in the hallway.
+    \item \textbf{Walk 3 (Overtaking):} The participant walked back down the hallway toward the starting area. The agent traveled ahead of them in the same direction, requiring the participant to catch up to and overtake the agent.
+    \item \textbf{Walk 4 (Doorway Bottleneck):} The Guide waited near the starting point while the participant returned, read the notecard, and waited for a cue to enter Room 476. Upon the Guide's signal, the participant and the other agent entered Room 476 together through the doorway.
+\end{enumerate}
+
+Immediately after completing all four walks in a given condition, the participant is asked to complete a Tufts Qualtrics survey on the computer while the experimenters reset the environment for the next condition.
+
+\subsection{Measures}
+\label{measures-section}
+Participants completed an identical 23-item questionnaire via Tufts Qualtrics after each of the three conditions. All items were rated on 5-point Likert scales (1 to 5). The survey adapted perceived safety and comfort items from the Godspeed Questionnaire Series \cite{bartneckHRIMetrics2009} and included task-specific questions related to social navigation \cite{francis2023principlesguidelinesevaluatingsocial}. 
+
+These are the survey questions:
+\begin{itemize}
+    \item \textbf{Comfort, Safety, and Ease:}
+    \begin{itemize}
+        \item \textit{Q1:} ``Did you feel more anxious or more relaxed?'' (1 = \textit{Anxious}, 5 = \textit{Relaxed})
+        \item \textit{Q2:} ``Did you feel more agitated or more calm?''
+        \item \textit{Q3:} ``Overall, how comfortable were you?''
+        \item \textit{Q4:} ``How safe did you feel from collisions?'' (1 = \textit{Very unsafe}, 5 = \textit{Very safe})
+        \item \textit{Q5:} ``How worried were you about bumping into something?'' \textit{(reverse-scored)}
+        \item \textit{Q6:} ``How easy or difficult was it to walk to each goal?''
+        \item \textit{Q8:} ``How predictable was what happened around you?''
+        \item \textit{Q14--Q17:} ``How comfortable were you on Walks 1--4?'' (1 = \textit{Very uncomfortable}, 5 = \textit{Very comfortable}; averaged into one item)
+        \item \textit{Q21:} ``How clear was it when you had the right of way?''
+        \item \textit{Q22:} ``How easy or difficult was it to get through the doorway?''
+        \item \textit{Q23:} ``How rushed did you feel?'' \textit{(reverse-scored)}
+    \end{itemize}
+
+    \item \textbf{Intrusion and Crowdedness:}
+    \begin{itemize}
+        \item \textit{Q7:} ``How much did you have to change your speed or path?''
+        \item \textit{Q9:} ``How crowded did the space feel?''
+        \item \textit{Q10:} ``How much was your personal space invaded?'' (1 = \textit{Not at all}, 5 = \textit{A great deal})
+        \item \textit{Q18:} ``How much did you feel your path was blocked?''
+        \item \textit{Q19:} ``How much did you have to stop or wait?''
+        \item \textit{Q20:} ``How much did you have to step aside / let others go first?''
+    \end{itemize}
+
+    \item \textbf{Aloneness:}
+    \begin{itemize}
+        \item \textit{Q11:} ``How alone did you feel while walking?'' (1 = \textit{Not at all}, 5 = \textit{Completely})
+        \item \textit{Q12:} ``How aware were you of sharing the space?'' \textit{(reverse-scored)}
+    \end{itemize}
+
+    \item \textbf{Task Clarity Check:}
+    \begin{itemize}
+        \item \textit{Q13:} ``How clear were the instructions on the notecards?''
+    \end{itemize}
+\end{itemize}
+
 
 
 \subsection{Participants}
@@ -239,6 +305,7 @@ Several limitations affect how far these findings generalize. Our sample contain
 
 \section{Conclusion}
 In this study, we examined how sharing a hallway with no agent, a human confederate, or a teleoperated Ava Gen1 robot affects human perceptions across four navigation tasks. Across eleven participants, composite ratings for overall comfort and perceived intrusion followed our expected order, with walking alone rated best and walking alongside the robot rated worst. Individual measures revealed a clear split between agents. Participants trusted a human more to avoid collisions but felt more relaxed around the robot, especially when moving through a doorway bottleneck. Designing for physical safety and social ease as separate goals will help mobile robots fit more naturally into everyday workplaces and campuses.
+
 
 \printbibliography
 % --- APPENDIX STARTS HERE ---
